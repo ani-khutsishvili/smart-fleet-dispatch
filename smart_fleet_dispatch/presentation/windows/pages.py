@@ -235,6 +235,13 @@ class RideRequestPage(Page):
         layout.addWidget(self._table)
         layout.addWidget(QLabel("Driver Ranking"))
         layout.addWidget(self._ranking_table)
+        def _on_request_selected(row: int, _col: int) -> None:
+            item = self._table.item(row, 0)
+            if item and item.text().isdigit():
+                self._request_id.setValue(int(item.text()))
+                self._rank()
+
+        self._table.cellClicked.connect(_on_request_selected)
         self.refresh()
 
     def _coord(self, value: float) -> QDoubleSpinBox:
