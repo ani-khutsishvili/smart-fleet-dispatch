@@ -1,0 +1,6 @@
+PyQt6>=6.7
+PyQt6-WebEngine>=6.7
+folium>=0.16
+plotly>=5.22
+faker>=25.0
+
